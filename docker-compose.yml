@@ -126,7 +126,9 @@ services:
       - "4040:4040"
 
   postgres:
-    build: ./postgres
+    # imagen oficial de postgres + pgvector, sin nada mas (antes: build con vsftpd y herramientas). PG19 guarda los
+    # datos en /var/lib/postgresql/19/docker; los de la 18 se quedan en ./postgres/postgresql/18 (2026-11-27)
+    image: pgvector/pgvector:0.8.7-pg19 # versión fijada
     restart: always
     shm_size: 128mb
     container_name: cont-db-postgres
@@ -140,9 +142,7 @@ services:
       - ./postgres/tmp:/tmp
       - ../app_shared:/app_shared
     ports:
-      - "2021:21"
       - "5432:5432"
-      - "6000-6010:6000-6010"
 
   redis:
     build:
