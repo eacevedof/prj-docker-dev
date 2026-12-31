@@ -68,8 +68,8 @@ rebuild-kafka-br1: ## rebuild kafka-br1 (broker 1)
 destroy-all: ## destroy container and image
 	docker-compose down --rmi all
 
-ssh-apache: ## connect to  cont-lr-apache
-	docker exec -it --user root cont-lr-apache bash
+ssh-apache: ## connect to  cont-dev-apache
+	docker exec -it --user root cont-dev-apache bash
 
 ssh-php86: ## connect to  cont-php-fpm-8.6
 	docker exec -it --user root cont-php-fpm-8.6 bash
@@ -77,14 +77,14 @@ ssh-php86: ## connect to  cont-php-fpm-8.6
 ssh-redis: ## connect to  cont-redis
 	docker exec -it --user root cont-redis sh
 
-ssh-mariadb: ## connect to cont-lr-mariadb
-	docker exec -it --user root cont-lr-mariadb bash
+ssh-mariadb: ## connect to cont-mariadb-univ
+	docker exec -it --user root cont-mariadb-univ bash
 
-ssh-spark: ## connect to cont-lr-spark
-	docker exec -it --user root cont-lr-spark bash
+ssh-spark: ## connect to cont-dev-spark
+	docker exec -it --user root cont-dev-spark bash
 
-ssh-pg: ## connect to cont-db-postgres
-	docker exec -it --user root cont-db-postgres bash
+ssh-pg: ## connect to cont-dev-postgres
+	docker exec -it --user root cont-dev-postgres bash
 
 ssh-py315: ## connect to cont-py-3.15
 	docker exec -it --user root cont-py-3.15 bash

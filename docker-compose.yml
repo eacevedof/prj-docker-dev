@@ -1,13 +1,22 @@
 services:
   apache:
     build: ./apache
-    container_name: cont-lr-apache
-    hostname: lr-apache
+    container_name: cont-dev-apache
+    hostname: hn-dev-apache
     environment:
       TZ: "UTC"
     ports:
       - "8080:8080"
-
+      - "8081:8081"
+      - "8082:8082"
+      - "8083:8083"
+      - "8084:8084"
+      - "8085:8085"
+      - "8086:8086"
+      - "8087:8087"
+      - "8088:8088"
+      - "8089:8089"
+      - "8090:8090"
 
     volumes:
       - ./apache/vhosts:/etc/apache2/sites-available
@@ -19,7 +28,7 @@ services:
   php-fpm-8.6:
     build: ./fpm/8.6
     container_name: cont-php-fpm-8.6
-    hostname: php-fpm-8-6
+    hostname: hn-php-fpm-8-6
     environment:
       TZ: "UTC"
       # XDEBUG: 9006 PHP_IDE_CONFIG necesario para command-line debugging
@@ -41,8 +50,8 @@ services:
 
   mariadb:
     build: ./mariadb
-    container_name: cont-lr-mariadb
-    hostname: lr-mariadb
+    container_name: cont-mariadb-univ
+    hostname: hn-mariadb-univ
     environment:
       TZ: "UTC"
       MARIADB_ROOT_PASSWORD: root
@@ -56,8 +65,8 @@ services:
 
   spark:
     build: ./spark
-    container_name: cont-lr-spark
-    hostname: lr-spark
+    container_name: cont-dev-spark
+    hostname: hn-spark
     environment:
       TZ: "UTC"
       JUPYTER_TOKEN: "tk0000"
@@ -78,8 +87,8 @@ services:
     image: pgvector/pgvector:0.8.7-pg19 # versión fijada
     restart: always
     shm_size: 128mb
-    container_name: cont-db-postgres
-    hostname: db-postgres
+    container_name: cont-dev-postgres
+    hostname: hn-dev-postgres
     environment:
       LANG: C.UTF-8
       POSTGRES_USER: postgres
@@ -94,8 +103,8 @@ services:
   redis:
     build:
       context: ./redis
-    container_name: cont-redis
-    hostname: cont-redis
+    container_name: cont-dev-redis
+    hostname: hn-dev-redis
     environment:
       TZ: "UTC"
     ports:
@@ -109,12 +118,12 @@ services:
     profiles: ["standby"]
     build:
       context: ./n8n
-    container_name: cont-n8n
-    hostname: cont-n8n
+    container_name: cont-dev-n8n
+    hostname: hn-dev-n8n
     environment:
       TZ: "UTC"
       DB_TYPE: postgresdb
-      DB_POSTGRESDB_HOST: cont-db-postgres
+      DB_POSTGRESDB_HOST: cont-dev-postgres
       DB_POSTGRESDB_PORT: 5432
       DB_POSTGRESDB_DATABASE: db_n8n
       DB_POSTGRESDB_SCHEMA: public
