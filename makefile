@@ -30,9 +30,9 @@ rebuild-spark: ## rebuild spark container
 	docker-compose up --no-deps -d spark
 	@docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
-rebuild-php85: ## rebuild php-fpm-8.5
+rebuild-php86: ## rebuild php-fpm-8.6
 	clear
-	docker-compose up -d --build php-fpm-8.5
+	docker-compose up -d --build php-fpm-8.6
 	@docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
 rebuild-mariadb: ## rebuild mariadb
@@ -71,8 +71,8 @@ destroy-all: ## destroy container and image
 ssh-apache: ## connect to  cont-lr-apache
 	docker exec -it --user root cont-lr-apache bash
 
-ssh-php85: ## connect to  cont-php-fpm-8.5
-	docker exec -it --user root cont-php-fpm-8.5 bash
+ssh-php86: ## connect to  cont-php-fpm-8.6
+	docker exec -it --user root cont-php-fpm-8.6 bash
 
 ssh-redis: ## connect to  cont-redis
 	docker exec -it --user root cont-redis sh

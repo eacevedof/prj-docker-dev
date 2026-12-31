@@ -6,69 +6,20 @@ services:
     environment:
       TZ: "UTC"
     ports:
-      - "8080:8080" # reporting
-      - "8081:8081" # ticketing-api
-      - "8082:8082" # freshdesk ??
-      - "8083:8083" # lz-news
-      - "8084:8084" # be-plat-api
-      - "8085:8085" #
-      - "8086:8086" #
+      - "8080:8080"
 
-      - "8090:8090" # phpinfo
-      - "8091:8091" # yii-api
-      - "8092:8092" # yii-gdpr
-      - "8093:8093" #
-
-      - "3001:3001" # base
-      - "3002:3002" #
-      - "3003:3003" # cont
-      - "3004:3004"
-      - "3005:3005" # dav
-      - "3006:3006" # all-bva
-      - "3007:3007" # astprt
-      - "3008:3008" #
-      - "3009:3009" # tel-pd
-      - "3010:3010" # csr-ciber
-      - "3011:3011" # s-r-a
-      - "3012:3012" # oc-seg
-      - "3013:3013" # fza
-      - "3014:3014" # inf.seg
-      - "3015:3015" # inf.ein
-      - "3016:3016" # anubis
-      - "3017:3017" # bcrdm
-      - "3018:3018" # csr-aydig
-      - "3019:3019" # hlv-it
-      - "3020:3020" # hlv-inf
-      - "3021:3021" # mst
-      - "3022:3022" # trk-al-v2
-      - "3023:3023" # jss-nz
-      - "3024:3024" # ag-ocid
-      - "3025:3025" # ag-seg
-      - "3026:3026" # mid-bdef
-      - "3027:3027" # anu-api
-      - "3028:3028" # cybas
-      - "3029:3029" # ag-oci
-      - "3030:3030" # mid-kvr
-      - "3031:3031" # rce-es
-      - "3032:3032" # crvla-lp
-      - "3033:3033" #
-      - "3034:3034" #
-      - "3035:3035" #
 
     volumes:
       - ./apache/vhosts:/etc/apache2/sites-available
       - ./apache/www:/var/www
 
     extra_hosts:
-      - "reporting.local:host-gateway"
-      - "ticketing-api.local:host-gateway"
-      - "yii-api.local:host-gateway"
       - "host.docker.internal:host-gateway"
 
-  php-fpm-8.5:
-    build: ./fpm/8.5
-    container_name: cont-php-fpm-8.5
-    hostname: php-fpm-8-5
+  php-fpm-8.6:
+    build: ./fpm/8.6
+    container_name: cont-php-fpm-8.6
+    hostname: php-fpm-8-6
     environment:
       TZ: "UTC"
       # XDEBUG: 9006 PHP_IDE_CONFIG necesario para command-line debugging
@@ -76,10 +27,6 @@ services:
     volumes:
       - ./apache/www:/var/www
     extra_hosts:
-      - "reporting.local:host-gateway"
-      - "ticketing-api.local:host-gateway"
-      - "yii-api.local:host-gateway"
-      - "mid-lznews.local:host-gateway"
       - "host.docker.internal:host-gateway"
 
   py-3.15:

@@ -1,9 +1,9 @@
-# https://hub.docker.com/_/php — 8.5 última estable (8.6 aún en RC)
-FROM php:8.5-fpm
+# https://hub.docker.com/_/php — 8.6.1 última estable (8.6 aún en RC)
+FROM php:8.6.1-fpm
 
 RUN apt-get update \
     && apt-get -y install --no-install-recommends \
-    -y jq vim wget unzip ca-certificates cron procps moreutils procps bsdmainutils build-essential git bash-completion
+    -y jq vim wget unzip ca-certificates cron procps moreutils procps bsdmainutils build-essential git bash-completion libtool
 
 RUN apt-get install -y --no-install-recommends \
        libicu-dev \
@@ -15,11 +15,11 @@ RUN apt-get install -y --no-install-recommends \
        curl \
     && docker-php-ext-install intl pdo pdo_mysql gd zip mysqli
 
-# opcache: desde PHP 8.5 viene compilado dentro (no se instala como extensión)
+# opcache: desde PHP 8.6.1 viene compilado dentro (no se instala como extensión)
 
 # Install Xdebug
-RUN pecl install xdebug \
-    && docker-php-ext-enable xdebug
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+    pie install --no-cache "xdebug/xdebug:3.6.0alpha1"
 
 # Set environment variables for Composer
 ENV COMPOSER_ALLOW_SUPERUSER=1 \
@@ -32,8 +32,8 @@ RUN curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php \
 
 RUN composer --version
 
-COPY ./xdebug-8.5.ini /usr/local/etc/php/conf.d
-COPY ./php-8.5.ini /usr/local/etc/php/conf.d
+COPY ./xdebug-8.6.ini /usr/local/etc/php/conf.d
+COPY ./php-8.6.ini /usr/local/etc/php/conf.d
 
 RUN touch /tmp/xdebug.log \
     && chmod 777 /tmp/xdebug.log
