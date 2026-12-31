@@ -7,13 +7,14 @@ RUN apt-get update \
 
 RUN apt-get install -y --no-install-recommends \
        libicu-dev \
+       libonig-dev \
        zlib1g-dev \
        libpng-dev \
        libzip-dev \
        unzip \
        git \
        curl \
-    && docker-php-ext-install intl pdo pdo_mysql gd zip mysqli
+    && docker-php-ext-install intl pdo pdo_mysql gd zip mysqli mbstring
 
 # opcache: desde PHP 8.6.1 viene compilado dentro (no se instala como extensión)
 
@@ -34,6 +35,7 @@ RUN composer --version
 
 COPY ./xdebug-8.6.ini /usr/local/etc/php/conf.d
 COPY ./php-8.6.ini /usr/local/etc/php/conf.d
+COPY ./msmtprc /etc
 
 RUN touch /tmp/xdebug.log \
     && chmod 777 /tmp/xdebug.log
