@@ -23,7 +23,7 @@ apache/www/*/
 !apache/www/html/
 
 apache/vhosts/*
-!apache/vhosts/lr-apps.conf
+!apache/vhosts/root-apps.conf
 
 apache/www/html/ci-commons
 apache/www/html/ci-commons.zip
