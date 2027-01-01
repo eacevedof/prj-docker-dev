@@ -14,6 +14,8 @@ RUN apt-get install -y --no-install-recommends \
        unzip \
        git \
        curl \
+       msmtp \
+       msmtp-mta \
     && docker-php-ext-install intl pdo pdo_mysql gd zip mysqli mbstring
 
 # opcache: desde PHP 8.6.1 viene compilado dentro (no se instala como extensión)
@@ -35,6 +37,7 @@ RUN composer --version
 
 COPY ./xdebug-8.6.ini /usr/local/etc/php/conf.d
 COPY ./php-8.6.ini /usr/local/etc/php/conf.d
+COPY ./mail.ini /usr/local/etc/php/conf.d
 COPY ./msmtprc /etc
 
 RUN touch /tmp/xdebug.log \
