@@ -6,17 +6,15 @@ RUN apt-get update \
     -y jq vim wget unzip ca-certificates cron procps moreutils procps bsdmainutils build-essential git bash-completion libtool
 
 RUN apt-get install -y --no-install-recommends \
-       libicu-dev \
-       libonig-dev \
+       ghostscript zip msmtp libicu-dev libonig-dev libzip-dev \
        zlib1g-dev \
        libpng-dev \
-       libzip-dev \
        unzip \
        git \
        curl \
        msmtp \
        msmtp-mta \
-    && docker-php-ext-install intl pdo pdo_mysql gd zip mysqli mbstring
+    && docker-php-ext-install  pdo pdo_mysql mysqli intl mbstring zip bcmath gd
 
 # opcache: desde PHP 8.6.1 viene compilado dentro (no se instala como extensión)
 
