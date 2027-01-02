@@ -12,3 +12,6 @@ port 587
 from uuu@gmail.com
 user uuu
 password abc1234def567
+
+# probar:
+# printf "Subject: prueba\n\nHola\n" | su -s /bin/sh www-data -c "msmtp -a gmail --debug usuario@eaf.com"
